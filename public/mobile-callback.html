@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Connecting to CoderIt…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: -apple-system, system-ui, sans-serif;
+      background: #F7F5F0;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    p { color: #4A4A46; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div>
+    <p>Connecting to CoderIt…</p>
+    <p id="fallback" style="display:none">
+      If nothing happens, <a id="manualLink" href="#">tap here</a> to return to the app.
+    </p>
+  </div>
+  <script>
+    // GitHub redirects the in-app browser tab here with ?code=...&state=...
+    // (or ?error=...). flutter_web_auth_2 is listening for the app's
+    // custom scheme, so bounce the browser straight to coderit://
+    // carrying the same query string — that's what completes the sign-in
+    // inside the app.
+    var params = window.location.search; // includes leading "?"
+    var target = 'coderit://github-callback' + params;
+
+    document.getElementById('manualLink').href = target;
+    window.location.href = target;
+
+    // Some in-app browser tabs don't auto-close after a custom-scheme
+    // redirect — show a manual fallback link after a short delay just
+    // in case.
+    setTimeout(function () {
+      document.getElementById('fallback').style.display = 'block';
+    }, 1500);
+  </script>
+</body>
+</html>
